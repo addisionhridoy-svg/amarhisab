@@ -1,10 +1,10 @@
 
-name: Build Android APK
+name: Build Amar Hishab APK
 
 on:
   workflow_dispatch:
   push:
-    branches: ["main"]
+    branches: [main]
 
 permissions:
   contents: read
@@ -14,7 +14,7 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout source
+      - name: Checkout
         uses: actions/checkout@v4
 
       - name: Set up Java
@@ -28,11 +28,19 @@ jobs:
         with:
           gradle-version: '8.9'
 
+      - name: Extract ZIP
+        run: |
+          mkdir project
+          ZIP_FILE=$(find . -maxdepth 1 -name '*.zip' | head -n 1)
+          unzip -q "$ZIP_FILE" -d project
+
       - name: Build APK
-        run: gradle assembleDebug
+        run: |
+          cd project
+          gradle assembleDebug
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: amar-hishab-debug-apk
-          path: app/build/outputs/apk/debug/app-debug.apk
+          path: project/app/build/outputs/apk/debug/app-debug.apk
