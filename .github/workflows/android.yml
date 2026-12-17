@@ -35,6 +35,20 @@ jobs:
           test -n "$ZIP_FILE"
           unzip -q "$ZIP_FILE" -d project
 
+      - name: Add Internet Permission
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          files = list(Path("project").rglob("AndroidManifest.xml"))
+          assert files, "AndroidManifest.xml not found"
+          for f in files:
+              s = f.read_text()
+              permission = '    <uses-permission android:name="android.permission.INTERNET" />'
+              if "android.permission.INTERNET" not in s:
+                  s = s.replace("<application", permission + "\n    <application", 1)
+                  f.write_text(s)
+          PY
+
       - name: Insert Firebase HTML
         run: |
           ASSET_FILE=$(find project -type f -path '*/app/src/main/assets/index.html' | head -n 1)
