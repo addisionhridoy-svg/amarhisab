@@ -1,16 +1,20 @@
 <!doctype html>
-<html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<meta name="theme-color" content="#116149"><title>আমার হিসাব</title>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#116149">
+<title>আমার হিসাব</title>
 <style>
 :root{--green:#116149;--bg:#f3f6f4;--ink:#17251f;--muted:#64736b;--red:#b42318;--line:#e1e9e4}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,"Noto Sans Bengali",sans-serif}
 header{background:var(--green);color:white;padding:20px 16px 18px;border-radius:0 0 22px 22px}header h1{margin:0;font-size:24px}header p{margin:5px 0 0;opacity:.85;font-size:13px}
 main{padding:14px;max-width:760px;margin:auto}.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.tile,.panel,.customer{background:white;border:1px solid var(--line);border-radius:15px;padding:14px;box-shadow:0 2px 8px #153c2510}
 .tile small{color:var(--muted);display:block}.tile strong{font-size:21px;display:block;margin-top:5px}.green{color:var(--green)}.red{color:var(--red)}
-.actions{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}.btn{border:0;border-radius:11px;padding:11px 14px;background:var(--green);color:white;font-weight:650;font-size:14px}.btn.alt{background:#e5efe9;color:var(--green)}.btn.danger{background:#fff0ee;color:var(--red)}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}.btn{border:0;border-radius:11px;padding:11px 14px;background:var(--green);color:white;font-weight:650;font-size:14px}.btn.alt{background:#e5efe9;color:var(--green)}.btn.danger{background:#fff0ee;color:var(--red)}.btn:disabled{opacity:.55}
 h2{font-size:18px;margin:18px 0 10px}.muted{color:var(--muted);font-size:13px}
 input,select,textarea{width:100%;padding:12px;border:1px solid #ccd8d0;border-radius:10px;background:#fff;font:inherit;margin:5px 0 12px;color:var(--ink)}
-label{font-size:13px;color:#405148;font-weight:600} .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+label{font-size:13px;color:#405148;font-weight:600}.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .customer{margin:9px 0;display:flex;justify-content:space-between;gap:10px;align-items:center}.customer strong{display:block}.customer small{color:var(--muted)}
 .hidden{display:none!important}.tag{font-size:11px;background:#e7f4ec;color:#17613f;padding:4px 8px;border-radius:20px}
 table{width:100%;border-collapse:collapse;font-size:13px}td,th{padding:9px 5px;border-bottom:1px solid var(--line);text-align:left}th{color:var(--muted)}
@@ -19,7 +23,9 @@ hr{border:0;border-top:1px solid var(--line);margin:14px 0}.notice{background:#f
 .lockbox{background:white;border-radius:18px;padding:22px;width:100%;max-width:380px;box-shadow:0 8px 30px #0002}
 #toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#17251f;color:white;padding:10px 15px;border-radius:12px;display:none;z-index:20}
 .syncbar{font-size:12px;color:#e8fff2;margin-top:8px}
-</style></head><body>
+</style>
+</head>
+<body>
 <div id="lock"><div class="lockbox"><h1>আমার হিসাব</h1><p class="muted" id="lockmsg">আপনার Firebase ইমেইল ও পাসওয়ার্ড দিয়ে প্রবেশ করুন</p><label>ইমেইল</label><input id="email" type="email" autocomplete="username" placeholder="আপনার ইমেইল"><label>পাসওয়ার্ড</label><input id="pass" type="password" autocomplete="current-password" placeholder="পাসওয়ার্ড লিখুন"><button class="btn" style="width:100%" id="loginBtn" onclick="login()">প্রবেশ করুন</button><p class="muted">একই Firebase অ্যাকাউন্ট দিয়ে দুই ফোনে প্রবেশ করলে একই হিসাব দেখা যাবে।</p></div></div>
 <header><h1>আমার হিসাব</h1><p>ব্যক্তিগত ঋণ ও জামানতের খাতা · অনলাইন সিঙ্ক</p><div class="syncbar" id="syncStatus">লগইন প্রয়োজন</div></header>
 <main>
@@ -33,7 +39,8 @@ hr{border:0;border-top:1px solid var(--line);margin:14px 0}.notice{background:#f
 <div class="actions"><button class="btn" onclick="show('add')">＋ নতুন গ্রাহক</button><button class="btn alt" onclick="show('backup')">ব্যাকআপ</button><button class="btn alt" onclick="logout()">লগআউট</button></div>
 <h2>গ্রাহক তালিকা</h2><input id="search" placeholder="নাম বা মোবাইল দিয়ে খুঁজুন" oninput="renderCustomers()"><div id="customers"></div>
 </section>
-<section id="add" class="hidden panel"><h2 id="formTitle">নতুন গ্রাহক যোগ</h2>
+<section id="add" class="hidden panel">
+<h2 id="formTitle">নতুন গ্রাহক যোগ</h2>
 <label>গ্রাহকের নাম *</label><input id="name" placeholder="যেমন: পলাশ মামা">
 <div class="row"><div><label>মোবাইল নম্বর</label><input id="phone" inputmode="tel"></div><div><label>আসল টাকা (৳) *</label><input id="principal" type="number" min="1"></div></div>
 <div class="row"><div><label>মাসিক সুদের হার (%)</label><input id="rate" type="number" step="0.01" value="5"></div><div><label>টাকা দেওয়ার তারিখ</label><input id="startDate" type="date"></div></div>
@@ -41,16 +48,21 @@ hr{border:0;border-top:1px solid var(--line);margin:14px 0}.notice{background:#f
 <div class="row"><div><label>পরিমাণ</label><input id="collQty" type="number" step="0.001" placeholder="যেমন ৪"></div><div><label>একক</label><select id="collUnit"><option>ভরি</option><option>আনা</option><option>রতি</option><option>গ্রাম</option><option>টি</option><option>অন্যান্য</option></select></div></div>
 <label>জামানতের বিবরণ</label><input id="collNote" placeholder="যেমন: ৪ আনা স্বর্ণের চেইন">
 <label>অতিরিক্ত নোট</label><textarea id="note" rows="2"></textarea>
-<div class="actions"><button class="btn" onclick="saveCustomer()">সংরক্ষণ</button><button class="btn alt" onclick="show('home')">বাতিল</button></div></section>
+<div class="actions"><button class="btn" onclick="saveCustomer()">সংরক্ষণ</button><button class="btn alt" onclick="show('home')">বাতিল</button></div>
+</section>
 <section id="detail" class="hidden panel"><div class="actions"><button class="btn alt" onclick="show('home')">← ফিরে যান</button></div><div id="detailBody"></div></section>
-<section id="backup" class="hidden panel"><h2>ব্যাকআপ ও পুনরুদ্ধার</h2><p class="muted">ব্যাকআপ ফাইল তৈরি করে আলাদা করে সংরক্ষণ করতে পারবেন। দুই ফোনে তথ্য Firebase-এর মাধ্যমে সিঙ্ক হবে।</p><button class="btn" onclick="exportBackup()">ব্যাকআপ ফাইল তৈরি</button><hr><label>ব্যাকআপ ফাইল থেকে ফিরিয়ে আনুন</label><input type="file" id="restoreFile" accept=".json,application/json"><button class="btn alt" onclick="importBackup()">তথ্য ফিরিয়ে আনুন</button><p class="notice">পুনরুদ্ধার করলে ক্লাউডের বর্তমান তথ্য ব্যাকআপের তথ্য দিয়ে প্রতিস্থাপিত হবে। আগে বর্তমান তথ্যের ব্যাকআপ নিন।</p><button class="btn alt" onclick="show('home')">ফিরে যান</button></section>
+<section id="backup" class="hidden panel">
+<h2>ব্যাকআপ ও পুনরুদ্ধার</h2><p class="muted">ব্যাকআপ ফাইল তৈরি করে আলাদা করে সংরক্ষণ করতে পারবেন। দুই ফোনে তথ্য Firebase-এর মাধ্যমে সিঙ্ক হবে।</p>
+<button class="btn" onclick="exportBackup()">ব্যাকআপ ফাইল তৈরি</button><hr><label>ব্যাকআপ ফাইল থেকে ফিরিয়ে আনুন</label><input type="file" id="restoreFile" accept=".json,application/json"><button class="btn alt" onclick="importBackup()">তথ্য ফিরিয়ে আনুন</button>
+<p class="notice">পুনরুদ্ধার করলে ক্লাউডের বর্তমান তথ্য ব্যাকআপের তথ্য দিয়ে প্রতিস্থাপিত হবে। আগে বর্তমান তথ্যের ব্যাকআপ নিন।</p><button class="btn alt" onclick="show('home')">ফিরে যান</button>
+</section>
 </main><div id="toast"></div>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
 <script>
 const firebaseConfig={
-apiKey: "AIzaSyBOCKmI7Huf36kofEJznqhXW0x3oOQjXO8",
+ apiKey:"AIzaSyBOCKmI7Huf36kofEJznqhXW0x3oOQjXO8",
  authDomain:"amarhisab-674b4.firebaseapp.com",
  databaseURL:"https://amarhisab-674b4-default-rtdb.asia-southeast1.firebasedatabase.app",
  projectId:"amarhisab-674b4",
@@ -60,94 +72,177 @@ apiKey: "AIzaSyBOCKmI7Huf36kofEJznqhXW0x3oOQjXO8",
  measurementId:"G-K2PQ6ESTL1"
 };
 firebase.initializeApp(firebaseConfig);
-const auth=firebase.auth(), cloud=firebase.database();
-const $=id=>document.getElementById(id), money=n=>'৳ '+Math.round(n||0).toLocaleString('bn-BD');
-let db={customers:[],payments:[]}, editing=null, active=null, dbRef=null, applyingRemote=false, cloudReady=false;
+const auth=firebase.auth(),cloud=firebase.database();
+const $=id=>document.getElementById(id),money=n=>'৳ '+Math.round(Number(n)||0).toLocaleString('bn-BD');
+let db={customers:[],payments:[]},editing=null,active=null,dbRef=null,cloudReady=false,applyingRemote=false,writeQueue=Promise.resolve();
+
 function setSync(s){$('syncStatus').textContent=s}
-function save(){
- localStorage.setItem('amarhisab_db',JSON.stringify(db));renderHome();
- if(dbRef&&cloudReady&&!applyingRemote){setSync('তথ্য সিঙ্ক হচ্ছে…');dbRef.set(db).then(()=>setSync('সিঙ্ক সম্পন্ন')).catch(e=>{console.error(e);setSync('সিঙ্ক সমস্যা');toast('ক্লাউডে সংরক্ষণ হয়নি: '+(e.message||''))})}
-}
 function toast(s){$('toast').textContent=s;$('toast').style.display='block';setTimeout(()=>$('toast').style.display='none',2600)}
 function dateISO(d=new Date()){return d.toISOString().slice(0,10)}
 function bnDate(s){return new Date(s+'T12:00:00').toLocaleDateString('bn-BD',{day:'numeric',month:'long',year:'numeric'})}
 function daysBetween(a,b){return Math.floor((new Date(b+'T12:00:00')-new Date(a+'T12:00:00'))/86400000)}
 function periods(c){let elapsed=Math.max(0,daysBetween(c.startDate,dateISO()));return Math.floor(elapsed/30)}
-function interestPerMonth(c){return c.principal*c.rate/100}
+function interestPerMonth(c){return Number(c.principal||0)*Number(c.rate||0)/100}
 function accrued(c){return periods(c)*interestPerMonth(c)}
-function paidInterest(c){return db.payments.filter(p=>p.cid===c.id&&p.type==='interest').reduce((s,p)=>s+p.amount,0)}
+function paidInterest(c){return db.payments.filter(p=>p.cid===c.id&&p.type==='interest').reduce((s,p)=>s+Number(p.amount||0),0)}
 function paidForPeriod(c,period){return db.payments.filter(p=>p.cid===c.id&&p.type==='interest').reduce((s,p)=>s+((p.allocations||[]).find(a=>a.period===period)?.amount||0),0)}
 function due(c){return Math.max(0,accrued(c)-paidInterest(c))}
-function principalPaid(c){return db.payments.filter(p=>p.cid===c.id&&p.type==='principal').reduce((s,p)=>s+p.amount,0)}
-function remainingPrincipal(c){return Math.max(0,c.principal-principalPaid(c))}
+function principalPaid(c){return db.payments.filter(p=>p.cid===c.id&&p.type==='principal').reduce((s,p)=>s+Number(p.amount||0),0)}
+function remainingPrincipal(c){return Math.max(0,Number(c.principal||0)-principalPaid(c))}
+function canSave(){if(!cloudReady||!dbRef){toast('ক্লাউডের তথ্য আসা পর্যন্ত অপেক্ষা করুন');return false}return true}
+function save(){
+ if(!canSave())return false;
+ localStorage.setItem('amarhisab_db',JSON.stringify(db));renderHome();setSync('তথ্য সিঙ্ক হচ্ছে…');
+ const snapshot=JSON.parse(JSON.stringify(db));
+ writeQueue=writeQueue.then(()=>dbRef?dbRef.set(snapshot):Promise.reject(new Error('ক্লাউড সংযোগ নেই')));
+ writeQueue.then(()=>{if(dbRef)setSync('সিঙ্ক সম্পন্ন')}).catch(e=>{console.error(e);setSync('সিঙ্ক সমস্যা');toast('ক্লাউডে সংরক্ষণ হয়নি: '+e.message)});
+ return true;
+}
 function renderHome(){
  $('sumPrincipal').textContent=money(db.customers.reduce((s,c)=>s+remainingPrincipal(c),0));
- $('sumPaid').textContent=money(db.payments.filter(p=>p.type==='interest').reduce((s,p)=>s+p.amount,0));
+ $('sumPaid').textContent=money(db.payments.filter(p=>p.type==='interest').reduce((s,p)=>s+Number(p.amount||0),0));
  $('sumDue').textContent=money(db.customers.reduce((s,c)=>s+due(c),0));
- let gold=db.customers.filter(c=>c.collType==='স্বর্ণ'&&c.collUnit==='ভরি').reduce((s,c)=>s+c.collQty,0);
+ let gold=db.customers.filter(c=>c.collType==='স্বর্ণ'&&c.collUnit==='ভরি').reduce((s,c)=>s+Number(c.collQty||0),0);
  $('sumGold').textContent=gold.toLocaleString('bn-BD')+' ভরি';
  let others=db.customers.filter(c=>c.collType!=='নেই'&&!(c.collType==='স্বর্ণ'&&c.collUnit==='ভরি'));
  $('otherCollateral').textContent=others.length?'অন্যান্য জামানত: '+others.length+' জনের':'';
- renderCustomers()
+ renderCustomers();
 }
 function renderCustomers(){
- let q=($('search')?.value||'').toLowerCase(), list=db.customers.filter(c=>(c.name+c.phone).toLowerCase().includes(q));
- $('customers').innerHTML=list.length?list.map(c=>`<div class="customer" onclick="openCustomer('${c.id}')"><div><strong>${esc(c.name)}</strong><small>${esc(c.phone||'মোবাইল নেই')} · আসল ${money(remainingPrincipal(c))}</small></div><div style="text-align:right"><span class="tag">${due(c)>0?'সুদ বকেয়া':'হালনাগাদ'}</span><small style="display:block;margin-top:5px">বকেয়া ${money(due(c))}</small></div></div>`).join(''):'<p class="muted">এখনো কোনো গ্রাহক যোগ করা হয়নি।</p>'
+ let q=($('search')?.value||'').toLowerCase();
+ let list=db.customers.filter(c=>(String(c.name||'')+String(c.phone||'')).toLowerCase().includes(q));
+ $('customers').innerHTML=list.length?list.map(c=>`<div class="customer" onclick="openCustomer('${c.id}')"><div><strong>${esc(c.name)}</strong><small>${esc(c.phone||'মোবাইল নেই')} · আসল ${money(remainingPrincipal(c))}</small></div><div style="text-align:right"><span class="tag">${due(c)>0?'সুদ বকেয়া':'হালনাগাদ'}</span><small style="display:block;margin-top:5px">বকেয়া ${money(due(c))}</small></div></div>`).join(''):'<p class="muted">এখনো কোনো গ্রাহক যোগ করা হয়নি।</p>';
 }
 function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function show(id){['home','add','detail','backup'].forEach(x=>$(x).classList.toggle('hidden',x!==id));if(id==='home')renderHome()}
-function resetForm(){['name','phone','principal','collQty','collNote','note'].forEach(x=>$(x).value='');$('rate').value='5';$('startDate').value=dateISO();$('collType').value='স্বর্ণ';$('collUnit').value='ভরি'}
+function resetForm(){['name','phone','principal','collQty','collNote','note'].forEach(x=>$(x).value='');$('rate').value='5';$('startDate').value=dateISO();$('collType').value='স্বর্ণ';$('collUnit').value='ভরি';$('formTitle').textContent='নতুন গ্রাহক যোগ'}
 function saveCustomer(){
- let name=$('name').value.trim(), principal=Number($('principal').value), rate=Number($('rate').value), startDate=$('startDate').value;
+ if(!canSave())return;
+ let name=$('name').value.trim(),principal=Number($('principal').value),rate=Number($('rate').value),startDate=$('startDate').value;
  if(!name||principal<=0||rate<0||!startDate){toast('নাম, আসল, হার ও তারিখ ঠিকভাবে দিন');return}
  let c={id:editing||String(Date.now()),name,phone:$('phone').value.trim(),principal,rate,startDate,collType:$('collType').value,collQty:Number($('collQty').value||0),collUnit:$('collUnit').value,collNote:$('collNote').value.trim(),note:$('note').value.trim()};
- if(editing){let i=db.customers.findIndex(x=>x.id===editing);db.customers[i]=c}else db.customers.push(c);
- editing=null;save();show('home');toast('গ্রাহকের তথ্য সংরক্ষণ হয়েছে')
+ if(editing){let i=db.customers.findIndex(x=>x.id===editing);if(i>=0)db.customers[i]=c}else db.customers.push(c);
+ editing=null;if(save()){resetForm();show('home');toast('গ্রাহকের তথ্য সংরক্ষণ হয়েছে')}
 }
-function openCustomer(id){active=db.customers.find(c=>c.id===id);if(!active)return;let c=active, n=periods(c), hist=[];
- for(let i=1;i<=n;i++){let dueDate=new Date(new Date(c.startDate+'T12:00:00').getTime()+i*30*86400000), label=dueDate.toLocaleDateString('bn-BD',{day:'numeric',month:'long',year:'numeric'});hist.push({label,amount:interestPerMonth(c)})}
+function openCustomer(id){
+ active=db.customers.find(c=>c.id===id);if(!active)return;
+ let c=active,n=periods(c),hist=[];
+ for(let i=1;i<=n;i++){let dueDate=new Date(new Date(c.startDate+'T12:00:00').getTime()+i*30*86400000),label=dueDate.toLocaleDateString('bn-BD',{day:'numeric',month:'long',year:'numeric'});hist.push({label,amount:interestPerMonth(c)})}
  let pays=db.payments.filter(p=>p.cid===id);
- $('detailBody').innerHTML=`<h2>${esc(c.name)}</h2><p class="muted">${esc(c.phone||'মোবাইল নেই')}</p><div class="grid"><div class="tile"><small>অবশিষ্ট আসল</small><strong>${money(remainingPrincipal(c))}</strong></div><div class="tile"><small>মাসিক সুদ</small><strong>${money(interestPerMonth(c))}</strong></div><div class="tile"><small>মোট জমা সুদ</small><strong>${money(accrued(c))}</strong></div><div class="tile"><small>বকেয়া সুদ</small><strong class="red">${money(due(c))}</strong></div></div>
- <p class="muted">টাকা নেওয়ার তারিখ: ${bnDate(c.startDate)} · হার: ${c.rate}% · পূর্ণ ৩০ দিনের মেয়াদ: ${n}</p><p>জামানত: ${esc(c.collType)} ${c.collQty?c.collQty+' '+esc(c.collUnit):''} ${esc(c.collNote)}</p>
- <div class="actions"><button class="btn" onclick="payment('interest')">সুদ জমা নিন</button><button class="btn alt" onclick="payment('principal')">আসল জমা নিন</button><button class="btn alt" onclick="editCustomer()">তথ্য পরিবর্তন</button></div>
- <h2>মাসভিত্তিক সুদের হিসাব</h2><table><tr><th>কিস্তি</th><th>সুদের টাকা</th><th>অবস্থা</th></tr>${hist.map((h,i)=>{let monthPaid=paidForPeriod(c,i+1);return `<tr><td>${i+1}তম · ${h.label}</td><td>${money(h.amount)}</td><td>${monthPaid>=h.amount?'পরিশোধ':monthPaid>0?'আংশিক':'বকেয়া'}${monthPaid>0?'<br>জমা '+money(monthPaid):''}</td></tr>`}).join('')||'<tr><td colspan="3">এখনো প্রথম ৩০ দিন পূর্ণ হয়নি</td></tr>'}</table>
+ $('detailBody').innerHTML=`<h2>${esc(c.name)}</h2><p class="muted">${esc(c.phone||'মোবাইল নেই')}</p>
+ <div class="grid"><div class="tile"><small>অবশিষ্ট আসল</small><strong>${money(remainingPrincipal(c))}</strong></div><div class="tile"><small>মাসিক সুদ</small><strong>${money(interestPerMonth(c))}</strong></div><div class="tile"><small>মোট ধার্য সুদ</small><strong>${money(accrued(c))}</strong></div><div class="tile"><small>বকেয়া সুদ</small><strong class="red">${money(due(c))}</strong></div></div>
+ <p class="muted">টাকা নেওয়ার তারিখ: ${bnDate(c.startDate)} · হার: ${c.rate}% · পূর্ণ ৩০ দিনের মেয়াদ: ${n}</p>
+ <p>জামানত: ${esc(c.collType)} ${c.collQty?c.collQty+' '+esc(c.collUnit):''} ${esc(c.collNote)}</p>
+ <div class="actions"><button class="btn" onclick="payment('interest')">সুদ পরিশোধ</button><button class="btn alt" onclick="payment('principal')">আসল জমা নিন</button><button class="btn alt" onclick="editCustomer()">তথ্য পরিবর্তন</button></div>
+ <h2>মাসভিত্তিক সুদের হিসাব</h2><table><tr><th>কিস্তি</th><th>সুদের টাকা</th><th>অবস্থা</th></tr>${hist.map((h,i)=>{let mp=paidForPeriod(c,i+1);return `<tr><td>${i+1}তম · ${h.label}</td><td>${money(h.amount)}</td><td>${mp>=h.amount?'পরিশোধ':mp>0?'আংশিক':'বকেয়া'}${mp>0?'<br>জমা '+money(mp):''}</td></tr>`}).join('')||'<tr><td colspan="3">এখনো প্রথম ৩০ দিন পূর্ণ হয়নি</td></tr>'}</table>
  <h2>লেনদেনের ইতিহাস</h2>${pays.length?`<table><tr><th>তারিখ</th><th>ধরন</th><th>টাকা</th></tr>${pays.map(p=>`<tr><td>${bnDate(p.date)}</td><td>${p.type==='interest'?'সুদ':'আসল'}</td><td>${money(p.amount)}</td></tr>`).join('')}</table>`:'<p class="muted">কোনো লেনদেন নেই</p>'}
  <hr><p class="muted">নোট: ${esc(c.note||'নেই')}</p><button class="btn danger" onclick="deleteCustomer('${c.id}')">গ্রাহক মুছে ফেলুন</button>`;
- show('detail')
+ show('detail');
 }
-function payment(type){let amount=Number(prompt(type==='interest'?'কত টাকা সুদ জমা দিয়েছেন?':'কত টাকা আসল জমা দিয়েছেন?'));if(!amount||amount<=0)return;
+function payment(type){
+ if(!canSave())return;
+ let amount=Number(prompt(type==='interest'?'কত টাকা সুদ পরিশোধ করেছেন?':'কত টাকা আসল জমা দিয়েছেন?'));
+ if(!Number.isFinite(amount)||amount<=0)return;
  if(type==='interest'&&amount>due(active)+0.001){toast('জমার পরিমাণ বকেয়া সুদের চেয়ে বেশি');return}
  if(type==='principal'&&amount>remainingPrincipal(active)){toast('আসলের চেয়ে বেশি জমা দেওয়া যাবে না');return}
  let entry={id:String(Date.now()),cid:active.id,type,amount,date:dateISO()};
- if(type==='interest'){let left=amount;entry.allocations=[];for(let i=1;i<=periods(active)&&left>0.001;i++){let outstanding=Math.max(0,interestPerMonth(active)-paidForPeriod(active,i));let part=Math.min(left,outstanding);if(part>0){entry.allocations.push({period:i,amount:part});left-=part}}}
- db.payments.push(entry);save();openCustomer(active.id);toast('লেনদেন সংরক্ষণ হয়েছে')
+ if(type==='interest'){
+  let left=amount;entry.allocations=[];
+  for(let i=1;i<=periods(active)&&left>0.001;i++){
+   let outstanding=Math.max(0,interestPerMonth(active)-paidForPeriod(active,i));
+   let part=Math.min(left,outstanding);
+   if(part>0){entry.allocations.push({period:i,amount:part});left-=part}
+  }
+ }
+ db.payments.push(entry);
+ if(save()){openCustomer(active.id);toast(type==='interest'?'সুদ পরিশোধ সংরক্ষণ হয়েছে':'আসল জমা সংরক্ষণ হয়েছে')}
 }
-function editCustomer(){let c=active;editing=c.id;$('formTitle').textContent='গ্রাহকের তথ্য পরিবর্তন';$('name').value=c.name;$('phone').value=c.phone;$('principal').value=c.principal;$('rate').value=c.rate;$('startDate').value=c.startDate;$('collType').value=c.collType;$('collQty').value=c.collQty;$('collUnit').value=c.collUnit;$('collNote').value=c.collNote;$('note').value=c.note;show('add')}
-function deleteCustomer(id){if(!confirm('এই গ্রাহক ও তাঁর লেনদেন মুছে ফেলবেন?'))return;db.customers=db.customers.filter(c=>c.id!==id);db.payments=db.payments.filter(p=>p.cid!==id);save();show('home');toast('গ্রাহক মুছে ফেলা হয়েছে')}
-function exportBackup(){let blob=new Blob([JSON.stringify({app:'আমার হিসাব',version:1,created:new Date().toISOString(),db},null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='amar-hishab-backup-'+dateISO()+'.json';a.click();URL.revokeObjectURL(a.href);toast('ব্যাকআপ ফাইল তৈরি হয়েছে')}
-function importBackup(){let f=$('restoreFile').files[0];if(!f){toast('আগে ব্যাকআপ ফাইল নির্বাচন করুন');return}let r=new FileReader();r.onload=()=>{try{let x=JSON.parse(r.result);if(!x.db||!Array.isArray(x.db.customers)||!Array.isArray(x.db.payments))throw 0;if(!confirm('ক্লাউডের বর্তমান তথ্য প্রতিস্থাপন করবেন?'))return;db=x.db;save();show('home');toast('ব্যাকআপ ফিরিয়ে আনা হয়েছে')}catch(e){toast('সঠিক ব্যাকআপ ফাইল নয়')}};r.readAsText(f)}
+function editCustomer(){
+ let c=active;editing=c.id;$('formTitle').textContent='গ্রাহকের তথ্য পরিবর্তন';
+ $('name').value=c.name;$('phone').value=c.phone||'';$('principal').value=c.principal;$('rate').value=c.rate;$('startDate').value=c.startDate;$('collType').value=c.collType;$('collQty').value=c.collQty;$('collUnit').value=c.collUnit;$('collNote').value=c.collNote||'';$('note').value=c.note||'';show('add');
+}
+function deleteCustomer(id){
+ if(!canSave())return;
+ if(!confirm('এই গ্রাহক ও তাঁর লেনদেন মুছে ফেলবেন?'))return;
+ db.customers=db.customers.filter(c=>c.id!==id);db.payments=db.payments.filter(p=>p.cid!==id);
+ if(save()){show('home');toast('গ্রাহক মুছে ফেলা হয়েছে')}
+}
+function exportBackup(){
+ let blob=new Blob([JSON.stringify({app:'আমার হিসাব',version:1,created:new Date().toISOString(),db},null,2)],{type:'application/json'});
+ let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='amar-hishab-backup-'+dateISO()+'.json';a.click();URL.revokeObjectURL(a.href);toast('ব্যাকআপ ফাইল তৈরি হয়েছে');
+}
+function importBackup(){
+ if(!canSave())return;
+ let f=$('restoreFile').files[0];if(!f){toast('আগে ব্যাকআপ ফাইল নির্বাচন করুন');return}
+ let r=new FileReader();
+ r.onload=()=>{
+  try{
+   let x=JSON.parse(r.result);
+   if(!x.db||!Array.isArray(x.db.customers)||!Array.isArray(x.db.payments))throw new Error();
+   if(!confirm('ক্লাউডের বর্তমান তথ্য প্রতিস্থাপন করবেন?'))return;
+   db=x.db;if(save()){show('home');toast('ব্যাকআপ ফিরিয়ে আনা হয়েছে')}
+  }catch(e){toast('সঠিক ব্যাকআপ ফাইল নয়')}
+ };
+ r.readAsText(f);
+}
 async function login(){
  let email=$('email').value.trim(),password=$('pass').value;
  if(!email||!password){toast('ইমেইল ও পাসওয়ার্ড দিন');return}
  $('loginBtn').disabled=true;$('loginBtn').textContent='প্রবেশ করা হচ্ছে…';
- try{await auth.signInWithEmailAndPassword(email,password)}catch(e){toast('লগইন হয়নি: '+(e.code==='auth/invalid-credential'?'ইমেইল বা পাসওয়ার্ড ভুল':e.message))}
+ try{await auth.signInWithEmailAndPassword(email,password)}
+ catch(e){toast('লগইন হয়নি: '+(e.code==='auth/invalid-credential'?'ইমেইল বা পাসওয়ার্ড ভুল':e.message))}
  finally{$('loginBtn').disabled=false;$('loginBtn').textContent='প্রবেশ করুন'}
 }
-function logout(){if(dbRef){dbRef.off();dbRef=null}cloudReady=false;auth.signOut();$('lock').classList.remove('hidden');setSync('লগইন প্রয়োজন');toast('লগআউট হয়েছে')}
+function logout(){
+ if(dbRef){dbRef.off();dbRef=null}
+ cloudReady=false;auth.signOut();$('lock').classList.remove('hidden');setSync('লগইন প্রয়োজন');toast('লগআউট হয়েছে');
+}
+
+/* Firebase data array অথবা object—দুইভাবেই পড়বে */
+function normalizeList(value){
+ if(value===null||value===undefined)return [];
+ if(Array.isArray(value))return value;
+ if(typeof value==='object')return Object.keys(value).sort((a,b)=>Number(a)-Number(b)).map(k=>value[k]);
+ return null;
+}
+
 auth.onAuthStateChanged(user=>{
- if(!user){if(dbRef){dbRef.off();dbRef=null}cloudReady=false;$('lock').classList.remove('hidden');setSync('লগইন প্রয়োজন');return}
- $('lock').classList.add('hidden');setSync('ক্লাউডের তথ্য আনা হচ্ছে…');
+ if(dbRef){dbRef.off();dbRef=null}
+ cloudReady=false;
+ if(!user){$('lock').classList.remove('hidden');setSync('লগইন প্রয়োজন');return}
+ $('lock').classList.add('hidden');
+ setSync('ক্লাউডের তথ্য আনা হচ্ছে…');
  dbRef=cloud.ref('users/'+user.uid+'/db');
+
  dbRef.on('value',snap=>{
   let remote=snap.val();
-  if(remote&&Array.isArray(remote.customers)&&Array.isArray(remote.payments)){
-   applyingRemote=true;db=remote;localStorage.setItem('amarhisab_db',JSON.stringify(db));renderHome();applyingRemote=false;cloudReady=true;setSync('সিঙ্ক সম্পন্ন · '+user.email);
-  }else if(!remote){
-   let old=JSON.parse(localStorage.getItem('amarhisab_db')||'null');
+  if(remote!==null){
+   if(typeof remote!=='object'){setSync('ক্লাউডের তথ্যের গঠন সঠিক নয়');return}
+   let customers=normalizeList(remote.customers);
+   let payments=normalizeList(remote.payments);
+   if(customers===null||payments===null){setSync('ক্লাউডের তথ্যের গঠন সঠিক নয়');toast('ক্লাউডের তথ্য পড়তে সমস্যা হয়েছে');return}
+   applyingRemote=true;
+   db={customers,payments};
+   localStorage.setItem('amarhisab_db',JSON.stringify(db));
+   renderHome();
+   applyingRemote=false;
+   cloudReady=true;
+   setSync('সিঙ্ক সম্পন্ন · '+user.email);
+  }else{
+   let old=null;
+   try{old=JSON.parse(localStorage.getItem('amarhisab_db')||'null')}catch(e){}
    db=old&&Array.isArray(old.customers)&&Array.isArray(old.payments)?old:{customers:[],payments:[]};
-   dbRef.set(db).then(()=>{cloudReady=true;setSync('সিঙ্ক সম্পন্ন · '+user.email)}).catch(e=>{setSync('সিঙ্ক সমস্যা');toast('ডেটাবেসে সংরক্ষণ হয়নি: '+e.message)});
-  }else{toast('ক্লাউডের তথ্যের গঠন সঠিক নয়');cloudReady=true}
- },e=>{setSync('সিঙ্ক সমস্যা');toast('ডেটাবেস সংযোগ হয়নি: '+e.message)});
+   dbRef.set(db).then(()=>{
+    cloudReady=true;setSync('সিঙ্ক সম্পন্ন · '+user.email);renderHome();
+   }).catch(e=>{cloudReady=false;setSync('সিঙ্ক সমস্যা');toast('ডেটাবেসে সংরক্ষণ হয়নি: '+e.message)});
+  }
+ },e=>{
+  cloudReady=false;setSync('সিঙ্ক সমস্যা');toast('ডেটাবেস সংযোগ হয়নি: '+e.message);
+ });
 });
-$('startDate').value=dateISO();renderHome();
-</script></body></html>
+
+$('startDate').value=dateISO();
+renderHome();
+</script>
+</body>
+</html>
