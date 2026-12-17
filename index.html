@@ -36,7 +36,7 @@ hr{border:0;border-top:1px solid var(--line);margin:14px 0}.notice{background:#f
 <div class="tile"><small>মোট বকেয়া সুদ</small><strong class="red" id="sumDue">৳ ০</strong></div>
 <div class="tile"><small>মোট জামানত</small><strong id="sumGold">০ ভরি</strong><small id="otherCollateral"></small></div>
 </div>
-<div class="actions"><button class="btn" onclick="show('add')">＋ নতুন গ্রাহক</button><button class="btn alt" onclick="show('backup')">ব্যাকআপ</button><button class="btn alt" onclick="logout()">লগআউট</button></div>
+<div class="actions"><button class="btn" onclick="show('add')">＋ নতুন গ্রাহক</button><button class="btn alt" onclick="show('interestReport')">📊 সুদের রিপোর্ট</button><button class="btn alt" onclick="show('backup')">ব্যাকআপ</button><button class="btn alt" onclick="logout()">লগআউট</button></div>
 <h2>গ্রাহক তালিকা</h2><input id="search" placeholder="নাম বা মোবাইল দিয়ে খুঁজুন" oninput="renderCustomers()"><div id="customers"></div>
 </section>
 <section id="add" class="hidden panel">
@@ -51,6 +51,14 @@ hr{border:0;border-top:1px solid var(--line);margin:14px 0}.notice{background:#f
 <div class="actions"><button class="btn" onclick="saveCustomer()">সংরক্ষণ</button><button class="btn alt" onclick="show('home')">বাতিল</button></div>
 </section>
 <section id="detail" class="hidden panel"><div class="actions"><button class="btn alt" onclick="show('home')">← ফিরে যান</button></div><div id="detailBody"></div></section>
+<section id="interestReport" class="hidden panel">
+<div class="actions"><button class="btn alt" onclick="show('home')">← ফিরে যান</button></div>
+<h2>মাসভিত্তিক আদায়কৃত সুদের রিপোর্ট</h2>
+<p class="muted">যে মাসে সুদের টাকা গ্রহণ করেছেন, সেই মাস অনুযায়ী হিসাব দেখানো হচ্ছে।</p>
+<div class="tile"><small>সকল মাস মিলিয়ে মোট আদায়কৃত সুদ</small><strong class="green" id="reportGrandTotal">৳ ০</strong></div>
+<h2>প্রতি মাসের হিসাব</h2>
+<div id="monthlyInterestReport"></div>
+</section>
 <section id="backup" class="hidden panel">
 <h2>ব্যাকআপ ও পুনরুদ্ধার</h2><p class="muted">ব্যাকআপ ফাইল তৈরি করে আলাদা করে সংরক্ষণ করতে পারবেন। দুই ফোনে তথ্য Firebase-এর মাধ্যমে সিঙ্ক হবে।</p>
 <button class="btn" onclick="exportBackup()">ব্যাকআপ ফাইল তৈরি</button><hr><label>ব্যাকআপ ফাইল থেকে ফিরিয়ে আনুন</label><input type="file" id="restoreFile" accept=".json,application/json"><button class="btn alt" onclick="importBackup()">তথ্য ফিরিয়ে আনুন</button>
@@ -98,6 +106,27 @@ function save(){
  writeQueue.then(()=>{if(dbRef)setSync('সিঙ্ক সম্পন্ন')}).catch(e=>{console.error(e);setSync('সিঙ্ক সমস্যা');toast('ক্লাউডে সংরক্ষণ হয়নি: '+e.message)});
  return true;
 }
+function renderInterestReport(){
+ const monthly={};
+ let grandTotal=0;
+ db.payments.filter(p=>p.type==='interest').forEach(p=>{
+  const amount=Number(p.amount||0);
+  if(!Number.isFinite(amount)||amount<=0)return;
+  const date=String(p.date||'');
+  const key=/^\d{4}-\d{2}/.test(date)?date.slice(0,7):'তারিখ নেই';
+  monthly[key]=(monthly[key]||0)+amount;
+  grandTotal+=amount;
+ });
+ $('reportGrandTotal').textContent=money(grandTotal);
+ const keys=Object.keys(monthly).filter(k=>k!=='তারিখ নেই').sort((a,b)=>b.localeCompare(a));
+ if(monthly['তারিখ নেই'])keys.push('তারিখ নেই');
+ $('monthlyInterestReport').innerHTML=keys.length
+  ?`<table><tr><th>মাস</th><th>আদায়কৃত সুদ</th></tr>${keys.map(key=>{
+    let label=key==='তারিখ নেই'?key:new Date(key+'-01T12:00:00').toLocaleDateString('bn-BD',{month:'long',year:'numeric'});
+    return `<tr><td>${label}</td><td><strong>${money(monthly[key])}</strong></td></tr>`;
+   }).join('')}<tr><th>সর্বমোট</th><th>${money(grandTotal)}</th></tr></table>`
+  :'<p class="muted">এখনো কোনো সুদ আদায় করা হয়নি।</p>';
+}
 function renderHome(){
  $('sumPrincipal').textContent=money(db.customers.reduce((s,c)=>s+remainingPrincipal(c),0));
  $('sumPaid').textContent=money(db.payments.filter(p=>p.type==='interest').reduce((s,p)=>s+Number(p.amount||0),0));
@@ -114,7 +143,7 @@ function renderCustomers(){
  $('customers').innerHTML=list.length?list.map(c=>`<div class="customer" onclick="openCustomer('${c.id}')"><div><strong>${esc(c.name)}</strong><small>${esc(c.phone||'মোবাইল নেই')} · আসল ${money(remainingPrincipal(c))}</small></div><div style="text-align:right"><span class="tag">${due(c)>0?'সুদ বকেয়া':'হালনাগাদ'}</span><small style="display:block;margin-top:5px">বকেয়া ${money(due(c))}</small></div></div>`).join(''):'<p class="muted">এখনো কোনো গ্রাহক যোগ করা হয়নি।</p>';
 }
 function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function show(id){['home','add','detail','backup'].forEach(x=>$(x).classList.toggle('hidden',x!==id));if(id==='home')renderHome()}
+function show(id){['home','add','detail','backup','interestReport'].forEach(x=>$(x).classList.toggle('hidden',x!==id));if(id==='home')renderHome();if(id==='interestReport')renderInterestReport()}
 function resetForm(){['name','phone','principal','collQty','collNote','note'].forEach(x=>$(x).value='');$('rate').value='5';$('startDate').value=dateISO();$('collType').value='স্বর্ণ';$('collUnit').value='ভরি';$('formTitle').textContent='নতুন গ্রাহক যোগ'}
 function saveCustomer(){
  if(!canSave())return;
