@@ -31,16 +31,26 @@ jobs:
       - name: Extract ZIP
         run: |
           mkdir project
-          ZIP_FILE=$(find . -maxdepth 1 -name '*.zip' | head -n 1)
+          ZIP_FILE=$(find . -type f -name '*.zip' | head -n 1)
+          test -n "$ZIP_FILE"
           unzip -q "$ZIP_FILE" -d project
+
+      - name: Insert Firebase HTML
+        run: |
+          ASSET_FILE=$(find project -type f -path '*/app/src/main/assets/index.html' | head -n 1)
+          test -n "$ASSET_FILE"
+          test -f index.html
+          cp index.html "$ASSET_FILE"
 
       - name: Build APK
         run: |
-          cd project
+          SETTINGS_FILE=$(find project -type f \( -name settings.gradle -o -name settings.gradle.kts \) | head -n 1)
+          test -n "$SETTINGS_FILE"
+          cd "$(dirname "$SETTINGS_FILE")"
           gradle assembleDebug
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: amar-hishab-debug-apk
-          path: project/app/build/outputs/apk/debug/app-debug.apk
+          path: project/**/app/build/outputs/apk/debug/app-debug.apk
