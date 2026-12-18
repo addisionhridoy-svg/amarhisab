@@ -115,13 +115,16 @@ function save(){
 }
 
 // এক ভরি = ১৬ আনা; ১ আনা = ৬ রতি; ১ ভরি = ১১.৬৬৪ গ্রাম
-function collateralInAna(c){
- const q=Number(c.collQty||0),u=c.collUnit||'ভরি';
- if(u==='ভরি')return q*16;
- if(u==='আনা')return q;
- if(u==='রতি')return q/6;
- if(u==='গ্রাম')return q*16/11.664;
- return 0;
+function formatAna(totalAna){
+  totalAna = Math.max(0, Math.round((Number(totalAna) || 0) * 100) / 100);
+
+  const bhori = Math.floor(totalAna / 16);
+  const ana = Math.round((totalAna - bhori * 16) * 100) / 100;
+
+  return bhori.toLocaleString('bn-BD') +
+    ' ভরি ' +
+    ana.toLocaleString('bn-BD') +
+    ' আনা';
 }
 function collateralTotal(type){return db.customers.filter(c=>c.collType===type).reduce((sum,c)=>sum+collateralInAna(c),0)}
 function formatAna(ana){
