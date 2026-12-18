@@ -213,6 +213,16 @@ if(auth)auth.onAuthStateChanged(async user=>{
 else { $('syncStatus').textContent='Firebase SDK পাওয়া যায়নি · অফলাইন তথ্য থাকলে অফলাইনে চালু করুন'; }
 window.addEventListener('online',()=>{if(uid&&auth&&auth.currentUser){flushQueue()}});
 $('startDate').value=dateISO();
-</script>
+function formatMetalWeight(totalAna) {
+  totalAna = Math.round(Number(totalAna) || 0);
+
+  const bhori = Math.floor(totalAna / 16);
+  const ana = totalAna % 16;
+
+  if (bhori === 0) return `${ana} আনা`;
+  if (ana === 0) return `${bhori} ভরি`;
+
+  return `${bhori} ভরি ${ana} আনা`;
+}</script>
 </body>
 </html>
