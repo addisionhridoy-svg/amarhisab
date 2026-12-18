@@ -145,18 +145,6 @@ function collateralTotal(type){
     .filter(c => c.collType === type)
     .reduce((sum, c) => sum + collateralInAna(c), 0);
 }
-// জামানতের পরিমাণকে আনা হিসেবে রূপান্তর
-function collateralInAna(c){
-  const q = Number(c.collQty || 0);
-  const u = c.collUnit || 'ভরি';
-
-  if(u === 'ভরি') return q * 16;
-  if(u === 'আনা') return q;
-  if(u === 'রতি') return q / 6;
-  if(u === 'গ্রাম') return q * 16 / 11.664;
-
-  return 0;
-}
 
 // স্বর্ণ ও রুপার মোট জামানত হিসাব
 function collateralTotal(type){
