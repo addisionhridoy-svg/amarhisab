@@ -145,13 +145,6 @@ function collateralTotal(type){
     .filter(c => c.collType === type)
     .reduce((sum, c) => sum + collateralInAna(c), 0);
 }
-
-// স্বর্ণ ও রুপার মোট জামানত হিসাব
-function collateralTotal(type){
-  return db.customers
-    .filter(c => c.collType === type)
-    .reduce((sum, c) => sum + collateralInAna(c), 0);
-}
  function renderHome(){
  $('sumPrincipal').textContent=money(db.customers.reduce((s,c)=>s+remainingPrincipal(c),0));
  $('sumPaid').textContent=money(db.payments.filter(p=>p.type==='interest').reduce((s,p)=>s+p.amount,0));
