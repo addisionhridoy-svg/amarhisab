@@ -127,14 +127,7 @@ function formatAna(totalAna){
     ' আনা';
 }
 function collateralTotal(type){return db.customers.filter(c=>c.collType===type).reduce((sum,c)=>sum+collateralInAna(c),0)}
-function formatAna(ana){
- ana=Math.max(0,ana);let bhori=Math.floor((ana+1e-8)/16),rem=ana-bhori*16;
- let whole=Math.floor(rem+1e-8),fraction=rem-whole;
- let parts=[];if(bhori)parts.push(bhori.toLocaleString('bn-BD')+' ভরি');
- if(whole)parts.push(whole.toLocaleString('bn-BD')+' আনা');
- if(fraction>0.005)parts.push(fraction.toLocaleString('bn-BD',{maximumFractionDigits:2})+' আনা');
- return parts.length?parts.join(' '):'০ আনা';
-}
+function formatAna(ana)
 function renderHome(){
  $('sumPrincipal').textContent=money(db.customers.reduce((s,c)=>s+remainingPrincipal(c),0));
  $('sumPaid').textContent=money(db.payments.filter(p=>p.type==='interest').reduce((s,p)=>s+p.amount,0));
