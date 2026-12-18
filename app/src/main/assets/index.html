@@ -126,7 +126,25 @@ function formatAna(totalAna){
     ana.toLocaleString('bn-BD') +
     ' আনা';
 }
+// জামানতের পরিমাণকে আনা হিসেবে রূপান্তর
+function collateralInAna(c){
+  const q = Number(c.collQty || 0);
+  const u = c.collUnit || 'ভরি';
 
+  if(u === 'ভরি') return q * 16;
+  if(u === 'আনা') return q;
+  if(u === 'রতি') return q / 6;
+  if(u === 'গ্রাম') return q * 16 / 11.664;
+
+  return 0;
+}
+
+// স্বর্ণ ও রুপার মোট জামানত আলাদাভাবে হিসাব
+function collateralTotal(type){
+  return db.customers
+    .filter(c => c.collType === type)
+    .reduce((sum, c) => sum + collateralInAna(c), 0);
+}
 function renderHome(){
  $('sumPrincipal').textContent=money(db.customers.reduce((s,c)=>s+remainingPrincipal(c),0));
  $('sumPaid').textContent=money(db.payments.filter(p=>p.type==='interest').reduce((s,p)=>s+p.amount,0));
