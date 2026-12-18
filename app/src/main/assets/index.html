@@ -130,7 +130,7 @@ function formatAna(totalAna){
 function collateralInAna(c){
   const q = Number(c.collQty || 0);
   const u = c.collUnit || 'ভরি';
-console.log('GOLD TEST:', c.name, c.collQty, c.collUnit);
+ 
   if(u === 'ভরি') return q * 16;
   if(u === 'আনা') return q;
   if(u === 'রতি') return q / 6;
