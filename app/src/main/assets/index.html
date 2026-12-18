@@ -145,7 +145,26 @@ function collateralTotal(type){
     .filter(c => c.collType === type)
     .reduce((sum, c) => sum + collateralInAna(c), 0);
 }
-function renderHome(){
+// জামানতের পরিমাণকে আনা হিসেবে রূপান্তর
+function collateralInAna(c){
+  const q = Number(c.collQty || 0);
+  const u = c.collUnit || 'ভরি';
+
+  if(u === 'ভরি') return q * 16;
+  if(u === 'আনা') return q;
+  if(u === 'রতি') return q / 6;
+  if(u === 'গ্রাম') return q * 16 / 11.664;
+
+  return 0;
+}
+
+// স্বর্ণ ও রুপার মোট জামানত হিসাব
+function collateralTotal(type){
+  return db.customers
+    .filter(c => c.collType === type)
+    .reduce((sum, c) => sum + collateralInAna(c), 0);
+}
+ function renderHome(){
  $('sumPrincipal').textContent=money(db.customers.reduce((s,c)=>s+remainingPrincipal(c),0));
  $('sumPaid').textContent=money(db.payments.filter(p=>p.type==='interest').reduce((s,p)=>s+p.amount,0));
  $('sumDue').textContent=money(db.customers.reduce((s,c)=>s+due(c),0));
@@ -226,16 +245,6 @@ if(auth)auth.onAuthStateChanged(async user=>{
 else { $('syncStatus').textContent='Firebase SDK পাওয়া যায়নি · অফলাইন তথ্য থাকলে অফলাইনে চালু করুন'; }
 window.addEventListener('online',()=>{if(uid&&auth&&auth.currentUser){flushQueue()}});
 $('startDate').value=dateISO();
-function formatMetalWeight(totalAna) {
-  totalAna = Math.round(Number(totalAna) || 0);
-
-  const bhori = Math.floor(totalAna / 16);
-  const ana = totalAna % 16;
-
-  if (bhori === 0) return `${ana} আনা`;
-  if (ana === 0) return `${bhori} ভরি`;
-
-  return `${bhori} ভরি ${ana} আনা`;
-}</script>
+</script>
 </body>
 </html>
